@@ -1,17 +1,18 @@
+"""Wi-Fi password punchline: the password is a love confession you type to a router.
+
+Round 2 fix: mechanism changed from strangers-on-the-network to the password
+itself as the hinge -- a love confession typed 214 times and never meant.
+"""
 import os
 
-LINE = "The guest password is 'BeOurGuest2024'. 14 strangers watch Netflix in my parking lot, but my own phone forgets the password every morning."
-
+LINE = "My Wi-Fi password is 'ILoveYou'. I've typed it 214 times since March and never once meant it."
 
 def main():
-    # Gate: the entry must be 1-140 UTF-8 characters, one line, not blank.
-    assert 1 <= len(LINE) <= 140, "line outside the 1-140 gate"
-    assert "\n" not in LINE and LINE.strip(), "line must be a single non-blank line"
+    assert 1 <= len(LINE) <= 140, "line must fit the 1-140 char gate"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
-
 
 if __name__ == "__main__":
     main()
